@@ -65,3 +65,13 @@ aecomcps@hotmail.com · [Navisworks MCP](https://github.com/SHMH-MCPs/navis-mcp-
 ---
 
 Revit and Navisworks are trademarks of Autodesk, Inc. AECO MCPs is independent and not affiliated with Autodesk.
+
+## Install with an AI agent
+
+Claude Code, Codex, Cursor, Gemini CLI, Cline or any AI assistant that can run commands on your Windows PC can install
+Revit MCP for you, unattended and without administrator rights. Paste this into it:
+
+> Install Revit MCP on this Windows PC for me, following https://aecomcps.com/install/revit.md. Then tell me what to restart.
+
+The steps it follows are in [llms-install.md](llms-install.md) (also at https://aecomcps.com/install/revit.md). You then
+sign in once in the window that opens and restart your AI assistant.
