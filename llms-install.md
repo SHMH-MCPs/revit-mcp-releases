@@ -1,0 +1,44 @@
+# Install Revit MCP (instructions for AI agents)
+
+Revit MCP is a free MCP server that lets AI assistants work with Autodesk Revit 2020–2027 on a Windows PC. Website: https://aecomcps.com/revit.
+Made by AECO MCPs (SHMH-MCPs), not affiliated with the software's maker.
+
+You are an AI agent with a terminal on the person's Windows 10 or 11 PC (Claude Code, Codex, Cursor, Gemini CLI, Cline …).
+Install it for them like this. No administrator rights are needed; do not run it elevated or as another Windows account.
+
+## 1. Install (PowerShell)
+
+```powershell
+$setup = "$env:TEMP\RevitMcp-Setup.exe"
+Invoke-WebRequest "https://github.com/SHMH-MCPs/revit-mcp-releases/releases/latest/download/RevitMcp-Setup.exe" -OutFile $setup
+(Start-Process $setup -ArgumentList "/quiet /agents /followup" -Wait -PassThru).ExitCode   # 0 = installed
+Start-Process "$env:APPDATA\BIMManager\RevitMcp\bin\revit-mcp.exe" -ArgumentList "--login --gui"   # the person signs in once (Microsoft, Google or GitHub)
+```
+
+- The download is the official setup from GitHub (https://github.com/SHMH-MCPs/revit-mcp-releases/releases/latest/download/RevitMcp-Setup.exe); it verifies what it downloads against the release's SHA256SUMS.txt.
+- Exit code 0: installed. Anything else: show the person the output and stop.
+- Setup connects the AI assistants it finds on this PC (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex) to Revit MCP.
+- Exit code 2: no supported Revit on this PC. Revit 2023 or 2024 alone also needs the .NET 8 Desktop Runtime.
+- Revit loads the add-in at its next start: restart Revit if it is open.
+- ChatGPT and claude.ai: the person switches Cloud AI access on in Revit (Add-Ins › AI Tools › MCP Server › Switch cloud AI access on).
+
+## 2. Sign in
+
+The last command opens a sign-in window: the person signs in once with Microsoft, Google or GitHub. Until then the tools
+answer that the PC is not signed in. Do not type credentials for them.
+
+## 3. Restart
+
+- The Claude app: quit it from its icon by the clock and open it again (closing the window is not enough).
+- Claude Code, Cursor, VS Code and the others: start a new session or reload the window.
+- Then ask the assistant, for example: "What can you do with Revit MCP?"
+
+## ChatGPT and claude.ai in the browser
+
+They cannot install anything on a PC. After the install and sign-in, the person can switch Cloud AI access on
+and add the connector `https://aecomcps.com/mcp/revit` once: claude.ai › Settings › Connectors › Add custom connector; ChatGPT ›
+Settings › Apps & Connectors › Advanced settings › Developer mode › Create. The program must stay open on the PC.
+
+## Uninstall
+
+Windows Settings › Apps › Revit MCP › Uninstall.
