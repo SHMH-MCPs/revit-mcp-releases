@@ -26,7 +26,7 @@ Start-Process "$env:APPDATA\BIMManager\RevitMcp\bin\revit-mcp.exe" -ArgumentList
 - The download is the official setup from GitHub (https://github.com/SHMH-MCPs/revit-mcp-releases/releases/latest/download/RevitMcp-Setup.exe); it verifies what it downloads against the release's SHA256SUMS.txt.
 - Run the lines as they are: setup leaves helper programs running, so `Start-Process -Wait` would never return.
 - Exit code 0: installed. Anything else: show the person the output and stop.
-- Setup connects the AI assistants it finds on this PC (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex) to Revit MCP.
+- Setup connects the AI assistants it finds on this PC (Claude Code, Claude Desktop, Cline, Cursor, VS Code, Windsurf, Gemini CLI, Codex) to Revit MCP.
 - Exit code 2: no supported Revit on this PC. Revit 2023 or 2024 alone also needs the .NET 8 Desktop Runtime.
 - Revit loads the add-in at its next start: restart Revit if it is open.
 - ChatGPT and claude.ai: the person switches Cloud AI access on in Revit (Add-Ins › AI Tools › MCP Server › Switch cloud AI access on).
