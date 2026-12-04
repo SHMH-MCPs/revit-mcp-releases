@@ -14,7 +14,7 @@ $setup = "$env:TEMP\RevitMcp-Setup.exe"
 Invoke-WebRequest "https://github.com/SHMH-MCPs/revit-mcp-releases/releases/latest/download/RevitMcp-Setup.exe" -OutFile $setup
 $p = Start-Process $setup -ArgumentList "/quiet /agents /followup" -NoNewWindow -PassThru -RedirectStandardOutput "$env:TEMP\RevitMcp-Setup.out.txt"
 $null = $p.Handle; $p.WaitForExit(); "Exit code: $($p.ExitCode)"   # 0 = installed
-Get-Content "$env:TEMP\RevitMcp-Setup.out.txt" -Tail 30   # what setup did
+Get-Content "$env:TEMP\RevitMcp-Setup.log" -Tail 30   # what setup did
 
 # Only if setup said this PC is not signed in: the person signs in once (Microsoft, Google or GitHub)
 Start-Process "$env:APPDATA\BIMManager\RevitMcp\bin\revit-mcp.exe" -ArgumentList "--login --gui"
